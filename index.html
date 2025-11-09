@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech & Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Orbitron:wght@600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-dark: #0d0d0d;
+  --bg-gray: #1a1a1a;
+  --text-light: #f0f0f0;
+  --accent-blue: #00bfff;
+  --accent-purple: #9b5eff;
+  --accent-gradient: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  --font-title: 'Orbitron', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: rgba(13, 13, 13, 0.95);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header .logo {
+  font-family: var(--font-title);
+  font-size: 1.5em;
+  background: var(--accent-gradient);
+  background-position: blue;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--accent-blue);
+}
+
+/* Menu mobile */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 3px;
+  width: 25px;
+  background: var(--text-light);
+  margin: 4px 0;
+  transition: 0.4s;
+}
+
+/* Banner */
+.hero {
+  margin-top: 80px;
+  height: 90vh;
+  background: url('https://images.unsplash.com/photo-1603791452906-e3c60e7e6c9e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-family: var(--font-title);
+  font-size: 2.8em;
+  color: white;
+  text-shadow: 0 0 15px rgba(155,94,255,0.6);
+  margin-bottom: 20px;
+}
+
+.hero button {
+  padding: 12px 35px;
+  border: none;
+  border-radius: 30px;
+  background: var(--accent-gradient);
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px var(--accent-purple);
+}
+
+/* Sessões */
+section {
+  padding: 80px 10%;
+  text-align: center;
+}
+
+section h2 {
+  font-family: var(--font-title);
+  font-size: 2em;
+  margin-bottom: 40px;
+  color: var(--accent-blue);
+}
+
+/* Grid produtos */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.product {
+  background-color: var(--bg-gray);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 0 0 transparent;
+}
+
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product:hover {
+  box-shadow: 0 0 20px rgba(155,94,255,0.4);
+  transform: translateY(-5px);
+}
+
+.product h3 {
+  margin: 15px 0 5px;
+}
+
+.product p {
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+.product button {
+  background: var(--accent-gradient);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.product button:hover {
+  transform: scale(1.05);
+}
+
+/* Ofertas */
+.offers {
+  background-color: #111;
+  box-shadow: inset 0 0 50px rgba(155,94,255,0.3);
+}
+
+/* Footer */
+footer {
+  background-color: var(--bg-gray);
+  padding: 30px;
+  text-align: center;
+  color: #aaa;
+  font-size: 0.9em;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: var(--bg-gray);
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 200px;
+    padding: 20px;
+  }
+  nav ul.active {
+    display: flex;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Tech & Style</div>
+  <nav>
+    <ul id="menu">
+      <li><a href="#">Moda</a></li>
+      <li><a href="#">Acessórios</a></li>
+      <li><a href="#">Tecnologia</a></li>
+      <li><a href="#">Novidades</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+  </nav>
+  <div class="menu-toggle" id="menu-toggle">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Vista o futuro.<br>Conecte-se com o estilo.</h1>
+  <button>Ver produtos</button>
+</section>
+
+<section>
+  <h2>Destaques da Semana</h2>
+  <div class="products">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1600181953247-3e3a310d1b59?auto=format&fit=crop&w=800&q=80" alt="">
+      <h3>Tênis Futurista</h3>
+      <p>Design leve e tecnológico.</p>
+      <button>Comprar</button>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80" alt="">
+      <h3>Relógio Smart</h3>
+      <p>Elegância e conectividade.</p>
+      <button>Comprar</button>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1602524816561-6f9a1b0b9d7b?auto=format&fit=crop&w=800&q=80" alt="">
+      <h3>Jaqueta Techwear</h3>
+      <p>Moda urbana com proteção.</p>
+      <button>Comprar</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Produtos Mais Vendidos</h2>
+  <div class="products">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=800&q=80" alt="">
+      <h3>Headphone Neon</h3>
+      <p>Som potente, estilo marcante.</p>
+      <button>Comprar</button>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1616628182504-55d205d82a1c?auto=format&fit=crop&w=800&q=80" alt="">
+      <h3>Óculos AR</h3>
+      <p>Realidade aumentada fashion.</p>
+      <button>Comprar</button>
+    </div>
+  </div>
+</section>
+
+<section class="offers">
+  <h2>Ofertas Especiais</h2>
+  <div class="products">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1624222035086-91cc5f1891d9?auto=format&fit=crop&w=800&q=80" alt="">
+      <h3>Bolsa Tech</h3>
+      <p>Design funcional e moderno.</p>
+      <button>Comprar</button>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1536305030015-1e7a6b8e62d0?auto=format&fit=crop&w=800&q=80" alt="">
+      <h3>Tênis LED</h3>
+      <p>Brilhe a cada passo.</p>
+      <button>Comprar</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Tech & Style — Todos os direitos reservados.
+</footer>
+
+<script>
+const toggle = document.getElementById('menu-toggle');
+const menu = document.getElementById('menu');
+toggle.addEventListener('click', () => {
+  menu.classList.toggle('active');
+});
+</script>
+
+</body>
+</html>
